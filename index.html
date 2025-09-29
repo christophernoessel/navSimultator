@@ -445,8 +445,24 @@
         }
     </script>
     
-    <script async defer 
-        src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap&libraries=geometry">
+    <script>
+        // DEVELOPER: Replace this with your Google Maps API key
+        const apiKey = 'YOUR_API_KEY';
+
+        function loadGoogleMaps() {
+            if (apiKey === 'YOUR_API_KEY') {
+                alert('Please replace "YOUR_API_KEY" with your actual Google Maps API key in the index.html file.');
+                return;
+            }
+
+            const script = document.createElement('script');
+            script.src = `https://maps.googleapis.com/maps/api/js?key=${apiKey}&callback=initMap&libraries=geometry`;
+            script.async = true;
+            script.defer = true;
+            document.head.appendChild(script);
+        }
+
+        loadGoogleMaps();
     </script>
 </body>
 </html>
